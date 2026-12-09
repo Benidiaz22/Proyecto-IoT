@@ -1,44 +1,83 @@
-Proyecto IoT – Monitoreo de condiciones ambientales
+Proyecto IoT – Monitoreo ambiental con ESP32
 
-Descripción del proyecto
+1. Objetivo del proyecto
 
-Este proyecto consiste en desarrollar un sistema de Internet de las Cosas (IoT) utilizando un ESP32, capaz de medir y monitorear las condiciones ambientales mediante sensores y enviar la información a una plataforma online llamada ThingSpeak.
+Desarrollar un sistema IoT capaz de monitorear las condiciones ambientales mediante sensores conectados a un ESP32, transmitir las mediciones a través de WiFi y visualizar los datos en la plataforma ThingSpeak.
 
-El sistema mide la temperatura, la humedad y la luminosidad del ambiente. Además, utiliza un LED como actuador que se activa automáticamente dependiendo de las condiciones detectadas.
+2. Componentes utilizados
 
-Componentes utilizados
+- ESP32: microcontrolador principal.
+- Sensor DHT22: medición de temperatura y humedad.
+- Sensor LDR: medición de luminosidad.
+- LED: actuador de respuesta automática.
+- ThingSpeak: plataforma de almacenamiento y visualización de datos.
+- Wokwi: entorno de simulación del circuito.
 
-- ESP32: es el microcontrolador encargado de procesar la información y conectar el sistema a Internet.
-- Sensor DHT22: mide la temperatura y la humedad del ambiente.
-- Sensor LDR: detecta la intensidad de la luz.
-- LED: funciona como actuador y se enciende o apaga según las mediciones.
-- WiFi: permite transmitir los datos a Internet.
-- ThingSpeak: plataforma online que recibe, almacena y permite visualizar los datos mediante gráficos.
+3. Funcionamiento del sistema
 
-Funcionamiento
+El ESP32 se conecta a una red WiFi y recibe información de los sensores DHT22 y LDR.
 
-1. El ESP32 se conecta a una red WiFi.
-2. Los sensores DHT22 y LDR obtienen información del ambiente.
-3. Cada 30 segundos se realizan nuevas mediciones.
-4. El sistema analiza los valores obtenidos.
-5. Si la temperatura supera los 28 °C o la luminosidad es inferior a 1000, el LED se enciende. De lo contrario, permanece apagado.
-6. Las mediciones se muestran en el monitor serie.
-7. Los datos se envían mediante una solicitud HTTP POST a ThingSpeak, donde quedan almacenados para su consulta.
+El sensor DHT22 mide la temperatura en grados Celsius y la humedad relativa en porcentaje. El sensor LDR proporciona una lectura analógica relacionada con la luminosidad ambiental.
 
-Envío de datos a ThingSpeak
+Las mediciones se realizan cada 30 segundos utilizando la función "millis()", evitando bloquear el ciclo principal "loop()" mediante esperas con "delay()".
+
+Los datos obtenidos se transmiten mediante una solicitud HTTP POST a la plataforma ThingSpeak, donde se almacenan y representan gráficamente.
+
+4. Condiciones de activación del LED
+
+El LED conectado al GPIO 2 funciona automáticamente según las siguientes condiciones:
+
+- Se activa cuando la temperatura supera los 28 °C.
+- También se activa cuando la lectura analógica del LDR es inferior a 1000.
+- Permanece apagado cuando ninguna de las dos condiciones se cumple.
+
+El sistema utiliza el operador lógico OR ("||"), por lo que alcanza con que una de las condiciones sea verdadera para activar el LED.
+
+5. Envío y visualización de datos
+
+Los datos se envían al canal de ThingSpeak número 3597203.
 
 La información se organiza en tres campos:
 
-- Field 1: temperatura (°C).
-- Field 2: humedad (%).
-- Field 3: luminosidad (valor analógico del LDR).
+- Field 1: temperatura.
+- Field 2: humedad.
+- Field 3: luminosidad.
 
-ThingSpeak permite consultar las mediciones y observar los cambios ambientales mediante gráficos.
+ThingSpeak permite consultar las mediciones y observar sus variaciones mediante gráficos.
 
-Simulación
+6. Control del tiempo
 
-El proyecto se desarrolla y prueba utilizando Wokwi, un simulador online que permite representar el circuito electrónico y comprobar el funcionamiento del código sin necesidad de contar físicamente con todos los componentes.
+Se utiliza la función "millis()" para establecer un intervalo de 30.000 milisegundos entre mediciones y envíos.
 
-Objetivo
+Este método permite que el ESP32 continúe ejecutando otras instrucciones mientras controla el tiempo transcurrido.
 
-El objetivo principal es aplicar los conceptos de Internet de las Cosas mediante un sistema capaz de recopilar información del ambiente, tomar decisiones automáticamente y transmitir los datos a una plataforma online para su almacenamiento y visualización.
+7. Simulación del proyecto
+
+El circuito fue desarrollado y probado en Wokwi.
+
+Para reproducir la simulación:
+
+1. Abrir el proyecto en Wokwi.
+2. Verificar las conexiones del ESP32, DHT22, LDR y LED.
+3. Comprobar la configuración de las bibliotecas necesarias.
+4. Iniciar la simulación.
+5. Observar las mediciones en el monitor serie.
+6. Consultar los datos enviados a ThingSpeak.
+
+8. Archivos del repositorio
+
+- "sketch.ino": código principal del ESP32.
+- "diagram.json": conexiones y componentes del circuito.
+- "libraries.txt": bibliotecas necesarias para la simulación.
+- ".gitignore": exclusión de archivos privados y temporales.
+- "README.md": documentación del proyecto.
+
+9. Seguridad
+
+Las credenciales de conexión y las claves privadas de ThingSpeak deben mantenerse fuera del repositorio público.
+
+El archivo de credenciales local se excluye mediante ".gitignore".
+
+10. Conclusión
+
+Este proyecto permite aplicar conceptos de Internet de las Cosas mediante la adquisición de datos ambientales, el procesamiento de información con un ESP32, la activación automática de un actuador y la transmisión de mediciones a una plataforma de monitoreo en la nube.
