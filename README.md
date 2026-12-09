@@ -81,3 +81,14 @@ El archivo de credenciales local se excluye mediante ".gitignore".
 10. Conclusión
 
 Este proyecto permite aplicar conceptos de Internet de las Cosas mediante la adquisición de datos ambientales, el procesamiento de información con un ESP32, la activación automática de un actuador y la transmisión de mediciones a una plataforma de monitoreo en la nube.
+
+## Configuración de credenciales
+
+Para ejecutar el proyecto desde una copia del repositorio:
+
+1. Copiar el archivo `secrets.example.h`.
+2. Renombrar la copia como `secrets.h`.
+3. Reemplazar los valores de ejemplo por las credenciales correspondientes.
+4. Configurar la clave de escritura de ThingSpeak.
+
+El archivo `secrets.h` está excluido del repositorio mediante `.gitignore` para evitar publicar credenciales privadas.
