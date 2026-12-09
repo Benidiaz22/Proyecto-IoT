@@ -1,0 +1,8 @@
+# Credenciales privadas
+secrets.h
+credentials.h
+.env
+
+# Archivos temporales
+*.log
+.DS_Store
