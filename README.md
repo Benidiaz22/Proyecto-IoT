@@ -92,7 +92,7 @@ El archivo "secrets.h" no se incluye en el repositorio público para proteger la
 11. Enlaces del proyecto
 
 - Repositorio GitHub: https://github.com/Benidiaz22/Proyecto-IoT
-- Canal ThingSpeak: https://thingspeak.com/channels/3597203
+- Canal ThingSpeak: https://thingspeak.mathworks.com/channels/3597203
 - Proyecto Wokwi: https://wokwi.com/projects/482933538650414081
 
 12. Conclusión
