@@ -78,17 +78,25 @@ Las credenciales de conexión y las claves privadas de ThingSpeak deben mantener
 
 El archivo de credenciales local se excluye mediante ".gitignore".
 
-10. Conclusión
+10. Configuración de credenciales
 
-Este proyecto permite aplicar conceptos de Internet de las Cosas mediante la adquisición de datos ambientales, el procesamiento de información con un ESP32, la activación automática de un actuador y la transmisión de mediciones a una plataforma de monitoreo en la nube.
+Para ejecutar el proyecto, es necesario configurar las credenciales de conexión:
 
-## Configuración de credenciales
+1. Copiar el archivo "secrets.example.h".
+2. Crear una copia llamada "secrets.h".
+3. Completar los datos de conexión WiFi y la clave de escritura de ThingSpeak.
+4. Guardar el archivo en la misma carpeta que "sketch.ino".
 
-Para ejecutar el proyecto desde una copia del repositorio:
+El archivo "secrets.h" no se incluye en el repositorio público para proteger las credenciales.
 
-1. Copiar el archivo `secrets.example.h`.
-2. Renombrar la copia como `secrets.h`.
-3. Reemplazar los valores de ejemplo por las credenciales correspondientes.
-4. Configurar la clave de escritura de ThingSpeak.
+11. Enlaces del proyecto
 
-El archivo `secrets.h` está excluido del repositorio mediante `.gitignore` para evitar publicar credenciales privadas.
+- Repositorio GitHub: https://github.com/Benidiaz22/Proyecto-IoT
+- Canal ThingSpeak: https://thingspeak.com/channels/3597203
+- Proyecto Wokwi: [PEGAR AQUÍ EL ENLACE DE TU PROYECTO]
+
+12. Conclusión
+
+El proyecto permite monitorear variables ambientales mediante un ESP32, procesar las mediciones de dos sensores y transmitir los datos a una plataforma IoT para su visualización. Además, incorpora un actuador que responde automáticamente a determinadas condiciones ambientales.
+
+Mediante esta simulación se aplicaron conceptos de programación, electrónica, conectividad WiFi y comunicación entre dispositivos IoT.
